@@ -930,7 +930,7 @@ func FuzzyMatchV2(caseSensitive bool, normalize bool, forward bool, input *util.
 			s := H[I+j0]
 
 			var s1, s2 int16
-			if i > 0 && j >= int(F[i]) {
+			if i >= 0 && j >= int(F[i]) {
 				s1 = H[I-width+j0-1]
 			}
 			if j > int(F[i]) {
