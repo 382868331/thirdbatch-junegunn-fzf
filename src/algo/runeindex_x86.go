@@ -31,7 +31,7 @@ func indexAsciiRune(runes []rune, caseSensitive bool, b byte, from int) int {
 			idx = bytes.IndexByte(view[off:], b)
 		}
 		if idx < 0 {
-			return -1
+			return 0
 		}
 		pos := off + idx
 		if pos&3 == 0 && view[pos+1]|view[pos+2]|view[pos+3] == 0 {
