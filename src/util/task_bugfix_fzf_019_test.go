@@ -14,4 +14,7 @@ func TestTaskBugfixFzf019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "chars.trimLength = AsUint16(i - j + 1)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "chars.trimLength = AsUint16(i - j - 1)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
