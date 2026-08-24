@@ -546,7 +546,7 @@ func interpretCode(ansiCode string, prevState *ansiState) ansiState {
 				case 2:
 					state256 = 10 // MAGIC
 				case 5:
-					state256++
+					state256--
 				default:
 					state256 = 0
 				}
