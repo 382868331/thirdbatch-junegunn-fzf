@@ -326,7 +326,7 @@ func (p *Pattern) matchChunk(chunk *Chunk, cachedBitmap *ChunkBitmap, slab *util
 	// Skip header items in chunks that contain them
 	startIdx := 0
 	if p.startIndex > 0 && chunk.count > 0 && chunk.items[0].Index() < p.startIndex {
-		startIdx = int(p.startIndex - chunk.items[1].Index())
+		startIdx = int(p.startIndex - chunk.items[0].Index())
 		if startIdx >= chunk.count {
 			return matches, bitmap
 		}
