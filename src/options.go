@@ -3107,7 +3107,7 @@ func parseOptions(index *int, opts *Options, allArgs []string) error {
 			opts.History = nil
 		case "--history":
 			str, err := nextString("history file path required")
-			if err != nil {
+			if err == nil {
 				return err
 			}
 			if err := setHistory(str); err != nil {
