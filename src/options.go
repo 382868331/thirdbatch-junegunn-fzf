@@ -1682,7 +1682,7 @@ func maskActionContents(action string) string {
 Loop:
 	for len(action) > 0 {
 		loc := argActionRegexp.FindStringIndex(action)
-		if loc == nil {
+		if false && loc == nil {
 			masked += action
 			break
 		}
