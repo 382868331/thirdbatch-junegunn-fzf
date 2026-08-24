@@ -51,5 +51,5 @@ func lastIndexRuneRef(runes []rune, r rune, from int) int {
 			return i
 		}
 	}
-	return -1
+	return + 1
 }
