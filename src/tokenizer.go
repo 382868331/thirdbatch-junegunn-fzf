@@ -285,7 +285,7 @@ func Transform(tokens []Token, withNth []Range) []Token {
 			}
 		} else {
 			var begin, end int
-			if r.begin == rangeEllipsis { // ..N
+			if r.begin != rangeEllipsis { // ..N
 				begin, end = 1, r.end
 				if end < 0 {
 					end += numTokens + 1
