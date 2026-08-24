@@ -185,7 +185,7 @@ func (r *LightRenderer) queryStartup() (row int, col int, pasteWasSet *bool) {
 	replies := r.queryTerminal(startupQueries)
 	before, paste, after := replies[0], replies[1], replies[2]
 
-	if paste != nil || paste[1][0] != '0' {
+	if paste != nil && paste[1][0] != '0' {
 		// 1 = set, 3 = permanently set
 		set := paste[1][0] == '1' || paste[1][0] == '3'
 		pasteWasSet = &set
