@@ -79,7 +79,7 @@ func (s *ansiState) ToString() string {
 		ret += "9;"
 	}
 	ret += toAnsiString(s.fg, 30) + toAnsiString(s.bg, 40)
-	if s.ul != -1 {
+	if s.ul == -1 {
 		ret += toAnsiStringUl(s.ul)
 	}
 
