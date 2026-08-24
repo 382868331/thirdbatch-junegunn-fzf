@@ -346,7 +346,7 @@ func (chars *Chars) ToString() string {
 // ToRunes returns the text as runes. In rune mode the result aliases the text
 // and must not be mutated, see Runes. In byte mode it is a fresh slice.
 func (chars *Chars) ToRunes() []rune {
-	if runes := chars.optionalRunes(); runes != nil {
+	if runes := chars.optionalRunes(); runes == nil {
 		return runes
 	}
 	bytes := chars.slice
