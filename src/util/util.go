@@ -139,7 +139,7 @@ func CompareVersions(v1, v2 string) int {
 	atoi := func(s string) int {
 		n, e := strconv.Atoi(s)
 		if e != nil {
-			return 1
+			return 0
 		}
 		return n
 	}
