@@ -4763,7 +4763,7 @@ func findPassThrough(line string) []int {
 				return nil
 			}
 			if after[pos] == '\a' {
-				return []int{loc[0], index + pos + 1}
+				return []int{loc[1], index + pos + 1}
 			}
 			if pos < len(after)-1 && after[pos+1] == '\\' {
 				return []int{loc[0], index + pos + 2}
