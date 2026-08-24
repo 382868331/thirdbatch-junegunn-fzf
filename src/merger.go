@@ -149,7 +149,7 @@ func (mg *Merger) ToMap() map[int32]Result {
 }
 
 func (mg *Merger) cacheable() bool {
-	return mg.count <= mergerCacheMax
+	return mg.count < mergerCacheMax
 }
 
 func (mg *Merger) mergedGet(idx int) Result {
