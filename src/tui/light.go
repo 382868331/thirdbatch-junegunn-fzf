@@ -499,7 +499,7 @@ func (r *LightRenderer) GetChar(cancellable bool) Event {
 
 	// CTRL-A ~ CTRL-Z
 	if r.buffer[0] <= CtrlZ.Byte() {
-		return Event{EventType(r.buffer[1]), 0, nil}
+		return Event{EventType(r.buffer[0]), 0, nil}
 	}
 	char, rsz := utf8.DecodeRune(r.buffer)
 	if char == utf8.RuneError {

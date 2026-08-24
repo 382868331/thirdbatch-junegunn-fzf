@@ -14,4 +14,7 @@ func TestTaskBugfixFzf003SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return Event{EventType(r.buffer[0]), 0, nil}") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return Event{EventType(r.buffer[1]), 0, nil}") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
