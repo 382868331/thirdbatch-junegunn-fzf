@@ -14,4 +14,7 @@ func TestTaskDiagnosisFzf008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if runes[i] == lower || runes[i] == upper {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if runes[i] == lower && runes[i] == upper {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

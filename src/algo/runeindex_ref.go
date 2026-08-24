@@ -29,7 +29,7 @@ func lastIndexAsciiRuneRef(runes []rune, caseSensitive bool, b byte, from int) i
 		upper = rune(b - 32)
 	}
 	for i := len(runes) - 1; i >= from; i-- {
-		if runes[i] == lower && runes[i] == upper {
+		if runes[i] == lower || runes[i] == upper {
 			return i
 		}
 	}
