@@ -14,4 +14,7 @@ func TestTaskBugfixFzf015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "state256++") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "state256--") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
