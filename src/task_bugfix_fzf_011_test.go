@@ -14,4 +14,7 @@ func TestTaskBugfixFzf011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if r.begin == rangeEllipsis { // ..N") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if r.begin != rangeEllipsis { // ..N") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
