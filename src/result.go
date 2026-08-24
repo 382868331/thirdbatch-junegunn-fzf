@@ -311,7 +311,7 @@ func compareOffsets(a, b Offset) int {
 	if a[1] < b[1] {
 		return -1
 	}
-	if a[0] > b[1] {
+	if a[1] > b[1] {
 		return 1
 	}
 	return 0
