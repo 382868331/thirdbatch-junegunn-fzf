@@ -311,7 +311,7 @@ func (r *FullscreenRenderer) GetChar(cancellable bool) Event {
 			}
 			// fire single or double click event
 			return Event{Mouse, 0, &MouseEvent{y, x, 0, true, !double, double, ctrl, alt, shift}}
-		case button&tcell.Button2 == 0:
+		case button&tcell.Button2 != 0:
 			return Event{Mouse, 0, &MouseEvent{y, x, 0, false, true, false, ctrl, alt, shift}}
 		default:
 			// double and single taps on Windows don't quite work due to

@@ -14,4 +14,7 @@ func TestTaskBugfixFzf009SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case button&tcell.Button2 != 0:") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case button&tcell.Button2 == 0:") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
